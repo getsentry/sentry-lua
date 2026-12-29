@@ -39,21 +39,18 @@ export OPENSSL_DIR=$(brew --prefix openssl)
 3. `lua-cjson` - JSON library
 4. `luasocket` - HTTP client
 5. `luasec` - SSL/TLS support
-6. `luacov` - Code coverage
-7. `luacov-reporter-lcov` - Coverage reporting
-8. `tealdoc` - Documentation (install-all only)
+6. `tealdoc` - Documentation (install-all only)
 
 #### Build Commands
 - `make install` - Install dependencies
 - `make build` - Build project
 - `make test` - Run tests
-- `make coverage-report` - Tests with coverage (Linux/macOS)
 - `make clean` - Clean build artifacts
 
 #### Platform Matrix
-- **Ubuntu Latest** - Full testing + coverage + Codecov (Lua 5.4 only)
-- **macOS Latest** - Full testing + coverage
-- **Windows Latest** - Basic testing only (no coverage)
+- **Ubuntu Latest** - Full testing
+- **macOS Latest** - Full testing
+- **Windows Latest** - Basic testing only
 
 #### Lua Version Matrix
 - **Lua 5.1, 5.2, 5.3, 5.4** - Standard Lua versions

@@ -43,8 +43,6 @@ This will install:
 - `lua-cjson` - JSON library
 - `luasocket` - HTTP client
 - `luasec` - SSL/TLS support
-- `luacov` - Code coverage
-- `luacov-reporter-lcov` - Coverage reporting
 
 ### Documentation Dependencies (Optional)
 
@@ -84,20 +82,9 @@ make clean
 make test
 ```
 
-### Run Tests with Coverage
-
-```bash
-make coverage-report
-```
-
-This generates:
-- `luacov.report.out` - Detailed coverage report
-- `coverage.info` - LCOV format for external tools
-
-### Test Coverage Requirements
+### Test Requirements
 
 - New features should include comprehensive tests
-- Maintain or improve existing code coverage
 - All tests must pass on Linux, macOS, and Windows
 
 ## Code Style and Quality
@@ -213,8 +200,7 @@ With Lua versions:
 All contributions must:
 1. **Build successfully** on all platforms
 2. **Pass all tests** on all platforms  
-3. **Maintain code coverage** (Linux/macOS only)
-4. **Follow code style** guidelines
+3. **Follow code style** guidelines
 
 ### Local CI Simulation
 
@@ -223,9 +209,7 @@ Test your changes across platforms by running the same commands as CI:
 ```bash
 make install    # Install dependencies
 make build      # Build project
-make coverage-report  # Run tests with coverage (Linux/macOS)
-# or
-make test       # Run basic tests (Windows)
+make test       # Run tests
 ```
 
 ## Submitting Changes
