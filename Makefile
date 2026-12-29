@@ -29,7 +29,7 @@ test-coverage: build
 	rm -f luacov.*.out test-results.xml
 	LUA_PATH="build/?.lua;build/?/init.lua;;" busted --coverage
 	luacov
-	@# Generate test results in JUnit XML format for codecov test analytics
+	@# Generate test results in JUnit XML format
 	LUA_PATH="build/?.lua;build/?/init.lua;;" busted --output=junit > test-results.xml
 
 # Run Love2D tests (requires Love2D to be installed)
