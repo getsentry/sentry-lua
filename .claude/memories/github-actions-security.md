@@ -66,7 +66,6 @@ Reference SHAs used in this project (update when versions change):
 - `leafo/gh-actions-lua@35bcb06abec04ec87df82e08caa84d545348536e # v10`
 - `leafo/gh-actions-luarocks@e65774a6386cb4f24e293dca7fc4ff89165b64c5 # v4`
 - `actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4`
-- `codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4`
 
 ### Internal Sentry Actions (may use version tags)
 

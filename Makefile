@@ -1,4 +1,4 @@
-.PHONY: build test test-coverage coverage-report test-love clean install install-teal docs install-love2d ci-love2d test-rockspec test-rockspec-clean publish roblox-all-in-one
+.PHONY: build test test-love clean install install-teal docs install-love2d ci-love2d test-rockspec test-rockspec-clean publish roblox-all-in-one
 
 # Install Teal compiler (for fresh systems without Teal)
 install-teal:
@@ -23,14 +23,6 @@ build: install-teal
 # Run unit tests
 test: build
 	busted
-
-# Run unit tests with coverage
-test-coverage: build
-	rm -f luacov.*.out test-results.xml
-	LUA_PATH="build/?.lua;build/?/init.lua;;" busted --coverage
-	luacov
-	@# Generate test results in JUnit XML format
-	LUA_PATH="build/?.lua;build/?/init.lua;;" busted --output=junit > test-results.xml
 
 # Run Love2D tests (requires Love2D to be installed)
 test-love: build
@@ -72,49 +64,9 @@ test-love: build
 	@rm -f spec/platforms/love2d/test_output.log spec/platforms/love2d/https.so
 	@echo "✅ All Love2D tests completed successfully"
 
-# Generate coverage report in LCOV format for codecov
-coverage-report: test-coverage
-	@# Generate LCOV; do not swallow errors, and ensure non-empty output
-	@rm -f coverage.info
-	@echo "Generating LCOV with luacov.reporter.lcov ..."
-	@lua -e "require('luacov.reporter.lcov').report()" > coverage.info || true
-	@if [ ! -s coverage.info ]; then \
-		echo "coverage.info is empty after luacov.reporter.lcov; trying 'luacov -r lcov'"; \
-		luacov -r lcov > coverage.info 2>/dev/null || true; \
-	fi
-	@if [ ! -s coverage.info ]; then \
-		echo "LCOV generation still empty; falling back to raw luacov report"; \
-		cp -f luacov.report.out coverage.info 2>/dev/null || true; \
-	fi
-	@# Print quick stats to help debug in CI
-	@echo "File stats (lines words bytes):"; \
-	( [ -f coverage.info ] && echo "coverage.info:" && wc -l -w -c coverage.info ) || true; \
-	( [ -f luacov.report.out ] && echo "luacov.report.out:" && wc -l -w -c luacov.report.out ) || true; \
-	( [ -f luacov.stats.out ] && echo "luacov.stats.out:" && wc -l -w -c luacov.stats.out ) || true
-	@# Show SF lines BEFORE path remapping
-	@echo "SF lines BEFORE remap:"; \
-	grep "^SF:" coverage.info || true
-	@# Map build/*.lua file paths (absolute or relative) to src/*.tl for Codecov
-	@# Handle both absolute and relative paths that contain build/sentry
-	@sed -i.bak 's|^SF:.*build/sentry/\(.*\)\.lua|SF:src/sentry/\1.tl|g' coverage.info
-	@# Show SF lines AFTER path remapping
-	@echo "SF lines AFTER remap:"; \
-	grep "^SF:" coverage.info || true
-	@# Verify that mapped source files actually exist
-	@echo "Verifying coverage file paths..."
-	@grep "^SF:" coverage.info | sed 's/^SF://' | while read -r file; do \
-		if [ ! -f "$$file" ]; then \
-			echo "Warning: Source file $$file not found in repository"; \
-		fi; \
-	done
-	@# Clean up sed backup and finish
-	@rm -f coverage.info.bak
-	@echo "Coverage report generated at coverage.info"
-
 # Clean build artifacts
 clean:
 	rm -rf build/
-	rm -f luacov.*.out coverage.info test-results.xml
 
 # Install dependencies
 install:
@@ -128,8 +80,6 @@ install:
 	else \
 		luarocks install luasec; \
 	fi
-	luarocks install luacov
-	luarocks install luacov-reporter-lcov
 
 # Install all dependencies including docs tools
 install-all: install

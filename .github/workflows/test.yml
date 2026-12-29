@@ -116,8 +116,6 @@ jobs:
           else
             luarocks install --local luasec
           fi
-          luarocks install --local luacov
-          luarocks install --local luacov-reporter-lcov
           # Add local luarocks bin to PATH
           echo "$HOME/.luarocks/bin" >> $GITHUB_PATH
         else
@@ -127,8 +125,8 @@ jobs:
     - name: Build project
       run: make build
     
-    - name: Run tests with coverage
-      run: make coverage-report
+    - name: Run tests
+      run: make test
     
     - name: Validate rockspec installation
       shell: bash
@@ -140,26 +138,6 @@ jobs:
         else
           make test-rockspec
         fi
-    
-    - name: Upload coverage artifacts
-      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-      with:
-        name: coverage-${{ matrix.os }}-lua${{ matrix.lua-version }}
-        path: |
-          coverage.info
-          luacov.report.out
-          test-results.xml
-        retention-days: 7
-    
-    - name: Upload coverage to Codecov (Ubuntu Lua 5.4 only)
-      if: matrix.os == 'ubuntu-latest' && matrix.lua-version == '5.4'
-      uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4
-      with:
-        file: ./coverage.info
-        flags: unittests
-        name: codecov-${{ matrix.lua-version }}
-        fail_ci_if_error: false
-        token: ${{ secrets.CODECOV_TOKEN }}
     
     - name: Create distribution zip
       if: matrix.os == 'ubuntu-latest' && matrix.lua-version == '5.4'

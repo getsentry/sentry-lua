@@ -2,13 +2,6 @@ build/
 !tlconfig.lua
 !spec/*.lua
 
-# Coverage files
-.luacov
-luacov.stats.out
-luacov.report.out
-coverage.info
-*.lcov
-
 # Dependencies and artifacts
 node_modules/
 .DS_Store
@@ -26,4 +19,3 @@ rockspec-clean-test
 .idea/
 *.swp
 *.swo
-test-results.xml
